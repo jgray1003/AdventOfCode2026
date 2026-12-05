@@ -31,11 +31,7 @@ async function main(): Promise<void> {
     }
 }
 
-function runPart(
-    part: number,
-    solve: (input: string) => Answer,
-    input: string
-): void {
+function runPart(part: number, solve: (input: string) => Answer, input: string): void {
 
     const start = performance.now();
 
