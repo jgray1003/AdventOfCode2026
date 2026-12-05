@@ -1,0 +1,26 @@
+{
+  "name": "adventofcode2026",
+  "version": "1.0.0",
+  "description": "This repository contains my solutions for the 2026 Advent of Code problems located at https://adventofcode.com/2026. As per the site's request, puzzle prompts and input data has been excluded from the repo.",
+  "main": "app.ts",
+  "scripts": {
+    "start": "node app.ts",
+    "check": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jgray1003/AdventOfCode2026.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jgray1003/AdventOfCode2026/issues"
+  },
+  "homepage": "https://github.com/jgray1003/AdventOfCode2026#readme",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}
