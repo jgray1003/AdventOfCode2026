@@ -26,7 +26,6 @@ export function part1(input: string): number {
 export function part2(input: string): number {
     let buttons: string[] = parseInput(input);
     const buttonMap: Map<string, StringFn> = getButtonMap(buttons);
-    let maxButtonPresses: number = 3;
     let uniqueDisplays: Set<string> = new Set<string>(["0"]);
     let appendDisplays: Set<string> = new Set<string>();
     let newDisplayFound: boolean = true;

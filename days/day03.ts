@@ -1,8 +1,10 @@
 import { toGrid } from "../common.ts";
 
+let forestGrid: string[][] | undefined;
+const tree: string = "#";
+
 export function part1(input: string): number {
-  const forestGrid: string[][] = toGrid(input);
-  const tree: string = "#";
+  forestGrid ??=  toGrid(input);
   let treeSquareCount: number = 0;
 
   for (let row = 0; row < forestGrid.length; row++) {
@@ -37,7 +39,57 @@ export function part1(input: string): number {
 }
 
 export function part2(input: string): number {
-  const numbers = input.trim().split(/\r?\n/).map(Number);
+  let treeSquareCount: number = part1(input);
 
-  return Math.max(...numbers);
+  forestGrid ??=  toGrid(input);
+  let treeRotateSquareCount: number = 0;
+
+  for (let row = 0; row < forestGrid.length; row++) {
+    for (let col = 0; col < forestGrid[row].length; col++) {
+      if (forestGrid[row][col] !== tree) {
+        continue;
+      }
+      
+      // Iterate right and down trees
+      for (let tmpCol = col + 1; tmpCol < forestGrid[row].length; tmpCol++){
+        for (let tmpRow = row + 1; tmpRow < forestGrid.length; tmpRow++){
+          if (forestGrid[tmpRow][tmpCol] !== tree) {
+            continue;
+          }
+
+          // Tree found on new row and column, diff each from current tree
+          let xDiff: number = tmpRow - row;
+          let yDiff: number = tmpCol - col;
+          
+          if (tmpRow + yDiff >= forestGrid[row].length || tmpCol - xDiff < 0) {
+            continue;
+          }
+
+          // Adding row and subtracting col diff is in bounds, continue
+          if (forestGrid[tmpRow + yDiff][tmpCol - xDiff] !== tree) {
+            continue;
+          }
+
+          // Rotational 3rd tree found, continue search for 4th
+          let treeThreeRow: number = tmpRow + yDiff;
+          let treeThreeCol: number = tmpCol - xDiff;
+
+          if (treeThreeRow - xDiff < 0 || treeThreeCol - yDiff < 0) {
+            continue;
+          }
+
+          // Subtracting row and col diff is in bounds, continue
+          if (forestGrid[treeThreeRow - xDiff][treeThreeCol - yDiff] === tree) {
+            treeRotateSquareCount += 1;
+          }
+          
+        }
+      }
+    }
+  }
+
+
+  return treeSquareCount + treeRotateSquareCount;
+
+  
 }
